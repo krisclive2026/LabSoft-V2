@@ -1,0 +1,17 @@
+LabSoft v2.0 - Phase 1 development notes
+
+Implemented in this development source:
+- Separate staff_auth.db in the v2 writable database directory.
+- First-run administrator setup; user chooses name, username and password.
+- Werkzeug password hashing (passwords are not stored in plaintext).
+- Staff login/logout and signed Flask session with persistent random secret.
+- Staff roles: admin, receptionist, technician, doctor.
+- Admin-only staff listing/creation and audit-log viewing APIs.
+- API login gate; licence activation/status endpoints remain available before login.
+- Existing v1-derived application data databases are not used for staff credentials.
+
+Important scope note:
+This is the Phase 1 authentication foundation, not the complete LabSoft v2.0 product.
+Fine-grained per-module role permissions, staff management UI, session timeout/lockout,
+CSRF hardening, and full regression tests remain to be completed before deployment.
+The package has not yet been built into a Windows EXE.

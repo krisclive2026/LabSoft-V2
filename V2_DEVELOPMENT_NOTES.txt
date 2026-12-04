@@ -1,0 +1,30 @@
+LabSoft v2.0 - isolated development copy
+
+This folder was created from the supplied LabSoft source as a separate working copy.
+The original uploaded ZIP and extracted source remain unchanged.
+
+Licence decision:
+- LabSoft v1.0 product ID remains LABSOFT.
+- LabSoft v2.0 will use its own product ID: LABSOFT2.
+- LabSoft v2.0 must reject ALL-PRODUCTS bundle keys.
+- LabSoft v2.0 must use a separate writable licence-data directory.
+- Existing RSA keys, existing product IDs, and existing client installations must not be modified.
+
+Important compatibility notes:
+- Current common licence v5 format stores a 16-bit feature mask.
+- Current common LicenseManager accepts ALL-PRODUCTS bundle keys by default.
+- Therefore v2 must be configured/restricted carefully and tested before any shared licence files are changed.
+- The app.py currently contains its own legacy licence verification flow; common licensing.py is present beside it but is not imported by app.py.
+
+This is a source baseline only. No v2 features or licence integration are claimed as implemented.
+
+
+Common licence integration (development change):
+- LabSoft v2.0 app now imports the shared licensing.py LicenseManager.
+- Product ID: LABSOFT2; legacy v1 LabSoft keys are rejected by v2.
+- v2 licence files live under the isolated .labsoft_v2/licence_data directory.
+- v2 explicitly rejects ALL-PRODUCTS bundle keys without changing shared module behaviour.
+- Universal Key Generator development copy includes LABSOFT2; existing LABSOFT and other product entries are preserved.
+- Existing feature flags retain the common v5 16-bit format; three additional v2 feature groups use 0x2000, 0x4000 and 0x8000.
+- Original uploaded files and original key-generator file were not modified.
+- Integration is source-level only; a Windows EXE build and live activation test still need to be performed.

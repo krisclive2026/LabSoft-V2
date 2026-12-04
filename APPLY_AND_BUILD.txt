@@ -1,0 +1,26 @@
+LabSoft v2.0 — applying this update on Windows
+
+IMPORTANT: Make a backup copy of your current LabSoft-v2.0-Development folder first.
+
+1. Close LabSoft completely.
+2. Extract this ZIP into your existing LabSoft-v2.0-Development project folder and allow the included source files to replace the old source files.
+   - This ZIP intentionally does not contain .venv, dist, build, databases, .labsoft_v2, or license/activation data.
+   - Extracting it over the project will leave those existing folders untouched.
+3. Activate the existing virtual environment in Command Prompt:
+     .venv\Scripts\activate
+4. Rebuild the Windows app from the project folder:
+     pyinstaller app.spec --clean --noconfirm
+5. The rebuilt application will be under:
+     dist\app\app.exe
+   Keep app.exe together with the dist\app\_internal folder.
+6. Do not delete or replace the existing user data folder:
+     %APPDATA%\.labsoft_v2
+
+Expected checks:
+A. With a valid license and staff login, /v2-workspace opens.
+B. With no license or an expired license, direct navigation to /v2-workspace redirects to the main entry page instead of opening Workspace.
+C. First new application-server launch displays count 1; closing and launching again displays 2, then 3, etc.
+D. Refreshing the browser does not increment the count.
+E. Launching the EXE while an instance is already running opens the existing app and does not increment a second time.
+
+The source changes passed Python syntax compilation and focused source checks in the preparation environment. A Windows rebuild and the live checks above still need to be run on your development PC.

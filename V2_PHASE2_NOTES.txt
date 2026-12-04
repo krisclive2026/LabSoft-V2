@@ -1,0 +1,78 @@
+LabSoft v2.0 - Development Preview (Phase 1 + operational module foundation)
+
+WHAT IS INCLUDED
+- Existing LabSoft patient, doctor, reports, appointment, test catalogue, calculations,
+  billing, collections, backup, settings and other legacy screens retained as the base.
+- Separate v2 staff_auth.db; staff accounts do not share the old patient/test databases.
+- First-run administrator creation, hashed passwords, login/logout, signed session,
+  eight-hour session lifetime, four staff roles, staff listing/creation/deactivation.
+- Staff login gate for application APIs and conservative role-based write restrictions.
+- New Operations Workspace at /v2-workspace, linked from the main dashboard.
+- Sample registration with unique accession number, status tracking and printable
+  Code 128 barcode PDF generated locally (no external barcode service needed).
+- Report technician verification and doctor approval/rejection history. Approval
+  is blocked until a technician has verified the report.
+- QC records with automatic PASS/FAIL based on the entered acceptable range.
+- Reagent/consumable inventory, opening stock, IN/OUT movements and low-stock flags.
+- WhatsApp opt-in/opt-out storage, STOP endpoint and consent-checked message logs.
+- Audit entries for authentication and new module actions.
+- Patient history endpoint for prior reports and bills.
+- Daily-on-start backup archives, admin manual backup and download; keeps latest 30.
+- Offline schema smoke tests in test_v2_schema.py.
+
+IMPORTANT LIMITATIONS - NOT A COMMERCIAL RELEASE YET
+- This is a development preview, not a fully validated diagnostic laboratory product.
+- The original LabSoft workflows are retained from the supplied base; they have not
+  all been re-tested end-to-end as part of this phase.
+- Role permissions are a first-pass policy and require a full route-by-route security
+  review before use with real patient data.
+- WhatsApp messages are NOT sent. The module only records consent and logs a blocked
+  message attempt until an approved WhatsApp Business provider/API is configured,
+  tested and supplied with credentials/templates.
+- Patient report PDF secure-link delivery, provider webhooks/retries, and customer
+  report tracking portal are not implemented in this preview.
+- QC module records results; it does not enforce instrument-specific QC lockout rules.
+- Inventory expiry alerts are stored as dates but no background notification scheduler
+  is implemented yet.
+- Analyser integration is not included because each analyser requires its own tested
+  communication protocol/driver.
+- Multi-branch, complete payment ledger/outstanding reminders,
+  detailed patient trend/history screens and final role-specific menu hiding remain
+  pending.
+- Flask runtime testing and Windows EXE build were not possible in this environment:
+  Flask, flask-cors and xhtml2pdf are not installed here and network access prevented
+  installing them. Python syntax, inline JavaScript syntax and SQLite schema smoke
+  tests passed. Run the app and test workflows on the target Windows PC before release.
+
+FIRST RUN ON WINDOWS
+1. Extract this ZIP into a NEW folder; do not overwrite the existing LabSoft v1.0 folder.
+2. Install the project's dependencies using the supplied requirements.txt in the
+   same way as the previous LabSoft source package.
+3. Run: python app.py
+4. Activate with a LABSOFT2 product key from the common Universal Key Generator.
+5. Create the first administrator account when the setup page appears.
+6. Sign in, open the LabSoft v2.0 Workspace button and test with dummy records only.
+
+DATA SAFETY
+- The v2 runtime data directory is .labsoft_v2 in script mode and %APPDATA%\\.labsoft_v2
+  in EXE mode. Keep a backup before testing upgrades.
+- Never test with live patient information until the full security, privacy, report
+  correctness, backup/restore and WhatsApp delivery checks have passed.
+- The existing LabSoft v1.0 customer EXE and its installation are not modified.
+- The v2 backup endpoint currently creates and downloads archives; a guided full-v2
+  restore workflow is still pending and must not be replaced by manually unpacking
+  files over a running installation.
+
+PHASE 1 EXTENSION - CORE PAYMENT LEDGER (development)
+- Added an isolated v2 payment_transactions ledger in the v2 staff/auth database.
+- Admin and receptionist can list existing bills, record partial/full payments,
+  view per-bill payment history, and print a PDF receipt.
+- Payment API validates positive finite amounts, supported payment methods,
+  existing bill IDs, and prevents collecting more than the outstanding balance.
+- Receipt IDs are unique and each payment records staff member, timestamp,
+  method, optional transaction reference and notes.
+- Existing LabSoft v1 bill-item and patient schemas are not changed. Payment
+  transactions are kept in the separate v2 ledger and the bill status is marked
+  partial/paid as a convenience for v2 screens.
+- Added offline schema tests for payment constraints and multiple partial payments.
+- Still requires live Windows functional testing with test bills and payment data.

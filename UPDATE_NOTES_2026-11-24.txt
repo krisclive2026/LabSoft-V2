@@ -1,0 +1,22 @@
+LabSoft v2.0 source update — 24 November 2026
+
+Changes:
+1. Protected /v2-workspace with a server-side license validity check. If the license is missing, expired, or otherwise invalid, the route redirects to the main application entry page. Staff authentication is still required after the license check.
+2. Removed the floating Workspace shortcut from templates/index.html so it no longer appears on the activation/renewal overlay.
+3. Changed the persistent session counter to increment once whenever a new LabSoft server process starts, even if the license is currently invalid. The main startup code checks whether another LabSoft instance is already running before calling lic.startup(), so opening a second EXE while LabSoft is already running does not add another count.
+
+Counter behavior:
+- First successful application launch: 1
+- Close and launch again: 2
+- Close and launch again: 3
+- Refreshing pages does not increment the count.
+
+Storage:
+- Packaged EXE: %APPDATA%\.labsoft_v2\licence_data\license.ses
+- Python source run: .labsoft_v2\licence_data\license.ses under the project directory
+
+Safety:
+- This source package intentionally excludes databases, license/activation files, session secrets, backups, .venv, build, and dist output. Keep the existing client data and license files in their current locations.
+- LabSoft v1.0 files are not included or changed.
+
+Validation performed: Python syntax compilation and focused source checks. A Windows EXE rebuild and live activation/renewal tests are still required on the Windows development machine.
